@@ -21,13 +21,15 @@ exports.getTransaksi = async(req,res) => {
                     include: [
                         {
                             model: Barang,
-                }
+                            include:[
+                                {
+                                    model: Kategori,
+                                }
+                            ]
+                },
+                
             ],
-            include:[
-                {
-                    model: Kategori,
-                }
-            ]
+           
                 }
             ]
         })
@@ -103,6 +105,7 @@ exports.getTransaksiByUuid = async (req,res) => {
 
 exports.createTransaksi = async (req,res) => {
      const t = await db.transaction();
+       const { pembayaran, items, noted ,namaCustomer } = req.body;
     try {
          const user = req.user;
     if (!user) {
@@ -115,6 +118,12 @@ exports.createTransaksi = async (req,res) => {
       return res.status(403).json({
         status: false,
         message: "Anda tidak memiliki akses untuk melakukan transaksi",
+      });
+    }
+      if (!pembayaran || !items || !Array.isArray(items) || items.length === 0) {
+      return res.status(400).json({
+        status: false,
+        message: "Data tidak lengkap atau format tidak sesuai",
       });
     }
     const barangUuids = items.map((item) => item.baranguuid);

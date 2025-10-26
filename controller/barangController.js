@@ -1,5 +1,8 @@
 const Barang = require('../models/barangModel.js');
 const Kategori = require('../models/kategoriModel.js'); 
+const path = require('path');
+const { writeFile, unlink } = require('fs').promises;
+const fs = require('fs');
 
 exports.getBarang = async(req,res) => {
     try {
