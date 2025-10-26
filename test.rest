@@ -1,0 +1,20 @@
+post http://localhost:1210/createuser
+Content-Type: application/json
+
+{
+    "username": "admin",
+    "password": "admin",
+    "confpassword": "admin",
+    "role": "admin"
+}
+
+post http://localhost:1210/createuser
+Content-Type: application/json
+
+{
+    "username": "kasir",
+    "password": "kasir",
+    "confpassword": "kasir",
+    "role": "kasir"
+}
+
