@@ -51,6 +51,7 @@ exports.getTransaksi = async(req,res) => {
 }
 
 exports.getTransaksiByUuid = async (req,res) => {
+     const {uuid} = req.params;
     try {
          const user = req.user;
 
@@ -61,7 +62,7 @@ exports.getTransaksiByUuid = async (req,res) => {
             });
         }
 
-        const {uuid} = req.params;
+       
         const dataTransaksi = await Transaksi.findOne({
             where: {
                 uuid
@@ -72,13 +73,14 @@ exports.getTransaksiByUuid = async (req,res) => {
                     include: [
                         {
                             model: Barang,
+                            include:[
+                                {
+                                    model: Kategori,
+                                }
+                            ]
                 }
             ],
-            include:[
-                {
-                    model: Kategori,
-                }
-            ]
+          
                 }
             ]
         

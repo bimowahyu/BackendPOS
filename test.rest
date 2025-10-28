@@ -18,3 +18,67 @@ Content-Type: application/json
     "role": "kasir"
 }
 
+###
+post http://localhost:1210/login
+Content-Type: application/json
+
+{
+    "username": "admin",
+    "password": "admin"
+}
+
+###
+post http://localhost:1210/login
+Content-Type: application/json
+
+{
+    "username": "kasir",
+    "password": "kasir"
+}
+
+
+###
+get http://localhost:1210/getuser
+
+###
+get http://localhost:1210/me
+
+###
+post http://localhost:1210/createkategori
+Content-Type: application/json
+
+{
+    "namakategori": "Makanan"
+}
+
+###
+get http://localhost:1210/getkategori
+
+###
+get http://localhost:1210/getbarangmobile
+
+
+###
+post http://localhost:1210/createtransaksi
+Content-Type: application/json
+
+{
+    "pembayaran": "cash",
+    "items": [
+        {
+            "baranguuid": "95831cd8-3c0a-49c6-abc1-87ce857ef7b3",
+            "jumlahbarang": 2
+        },
+        {
+            "baranguuid": "947b9c86-79d3-4e89-a92f-389a2a67947f",
+            "jumlahbarang": 1
+        }
+    ]
+   
+}
+
+###
+get http://localhost:1210/gettransaksibyuuid/304f9ec8-9f3c-4134-8e36-75a34c02a339
+
+###
+get http://localhost:1210/gettransaksi

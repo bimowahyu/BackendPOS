@@ -4,7 +4,42 @@ const path = require('path');
 const { writeFile, unlink } = require('fs').promises;
 const fs = require('fs');
 
-exports.getBarang = async(req,res) => {
+
+exports.getBarang = async(req,res) =>{
+    try {
+        const user = req.session.user
+        if(!user){
+            return res.status(403).json('silahkan login dahulu')
+        }
+       const page = parseInt(req.query.page) || 1;
+        const limit = parseInt(req.query.limit) || 10;
+        const offset = (page - 1) * limit;
+
+        const totalCount = await Barang.count();
+
+        const barangs = await Barang.findAll({
+            limit,
+            offset,
+            include: [
+                { model: Kategori }
+            ]
+        });
+
+        const totalPages = Math.ceil(totalCount / limit);
+        return res.status(200).json({
+           status: 'success',
+            code: 200,
+            data: barangs,
+            page,
+            totalPages,
+            totalItems: totalCount
+        })
+    } catch (error) {
+        return res.status(500).json(error.message)
+    }
+}
+
+exports.getBarangMobile = async(req,res) => {
     try {
          const user = req.user;
 
@@ -14,7 +49,7 @@ exports.getBarang = async(req,res) => {
                 message: "Silahkan login terlebih dahulu"
             });
         }
-
+        const totalCount = await Barang.count();
       const dataBarang = await Barang.findAll({
         include: [{ model: Kategori, attributes: ['uuid', 'namakategori'] }]
       })
@@ -24,7 +59,8 @@ exports.getBarang = async(req,res) => {
       return res.status(200).json({
         status: 200,
         message: 'success',
-        data: dataBarang
+        data: dataBarang,
+         totalItems: totalCount
       })
         
     } catch (error) {
