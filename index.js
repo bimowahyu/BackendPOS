@@ -10,6 +10,7 @@ const barangRoute = require('./route/barangRoute')
 const kategoriRoute = require('./route/kategoriRoute')
 const userRoute = require('./route/userRoute')
 const transaksiRoute = require('./route/transaksiRoute')
+const rekapRoute = require('./route/rekapRoute')
 
 const TIMEZONE = "Asia/Jakarta";
 const cors = require('cors');
@@ -61,6 +62,7 @@ app.use(barangRoute)
 app.use(kategoriRoute)
 app.use(userRoute)
 app.use(transaksiRoute)
+app.use(rekapRoute)
 
 app.get('/', (req, res) => {
     res.send('berhasil');

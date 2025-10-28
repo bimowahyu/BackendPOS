@@ -82,3 +82,7 @@ get http://localhost:1210/gettransaksibyuuid/304f9ec8-9f3c-4134-8e36-75a34c02a33
 
 ###
 get http://localhost:1210/gettransaksi
+
+
+###
+GET http://localhost:1210/getrekap?startDate=2025-10-01&endDate=2025-10-31&filterBy=month
